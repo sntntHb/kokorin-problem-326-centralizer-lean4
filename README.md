@@ -2,6 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![unsolved-science PR #4256](https://img.shields.io/badge/unsolved--science-PR%20%234256-purple.svg)](https://github.com/Okidoki9903/unsolved-science/pull/4256)
 
 This repository resolves in the negative **Problem 3.26** (A. I. Kokorin, *Linearly Ordered Groups* `[KK72]`, Problem 28) from V. V. Bludov, A. M. W. Glass, V. M. Kopytov, and N. Ya. Medvedev, *Unsolved Problems in Ordered and Orderable Groups* ([arXiv:0906.2621](https://arxiv.org/abs/0906.2621), `source/main.tex` lines 974–975):
 
