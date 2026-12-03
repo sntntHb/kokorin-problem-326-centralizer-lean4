@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software or formalization, please cite it as below."
+title: "Negative Resolution of Problem 3.26 (Kokorin Problem 28) on R*-Isolated Centralisers in Lean 4"
+authors:
+  - alias: sntntHb
+repository-code: "https://github.com/sntntHb/kokorin-problem-326-centralizer-lean4"
+license: MIT
+date-released: 2026-12-03
+keywords:
+  - ordered-groups
+  - relatively-convex-subgroups
+  - centralisers
+  - lean4
+references:
+  - type: article
+    title: "Unsolved Problems in Ordered and Orderable Groups"
+    authors:
+      - family-names: Bludov
+        given-names: V. V.
+      - family-names: Glass
+        given-names: A. M. W.
+      - family-names: Kopytov
+        given-names: V. M.
+      - family-names: Medvedev
+        given-names: N. Ya.
+    year: 2009
+    identifiers:
+      - type: arxiv
+        value: "0906.2621"

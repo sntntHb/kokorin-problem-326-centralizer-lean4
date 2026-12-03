@@ -1,0 +1,46 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{Counterexample to Kokorin's Problem~28 on $R^*$-Isolated Centralisers of Relatively Convex Subgroups}
+\author{sntntHb}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve in the negative \textbf{Problem~3.26} (A.~I.~Kokorin, \emph{Linearly Ordered Groups} [KK72], Problem~28), appearing in V.~V.~Bludov, A.~M.~W.~Glass, V.~M.~Kopytov, and N.~Ya.~Medvedev, \emph{Unsolved Problems in Ordered and Orderable Groups} (\texttt{arXiv:0906.2621}, lines~974--975):
+\emph{``If the centraliser of a relatively convex subgroup is $R^*$-isolated, then is the centraliser relatively convex?''}
+For any left-orderable $R^*$-group $Q$ that is not bi-orderable (for example, the examples of Bludov [B295], Mura--Rhemtulla [R296], Bludov--Lapshina [BL] cited in Comment~2.1 of \texttt{arXiv:0906.2621}, or the explicit one-relator groups $\Gamma_q$ of Akhmedov--Thorne \texttt{arXiv:2303.07499}) and any surjective homomorphism $\pi : F \twoheadrightarrow Q$ from a bi-orderable group $F$ (such as a free group $F_2$), we equip $G = \bigl(\bigoplus_{q \in Q} \mathbb{Z} e_q\bigr) \rtimes_\pi F$ with the Hahn--lexicographic bi-order. Then $C = \bigoplus_{q \in Q} \mathbb{Z} e_q \times \{1\} \triangleleft G$ is relatively convex in $G$, its centraliser $Z = C_G(C) = C \rtimes \ker(\pi) \triangleleft G$ is $R^*$-isolated (and root-isolated), yet $Z$ is not relatively convex in $G$. The general construction is formalized unconditionally in standalone Lean~4 (\texttt{v4.36.0}, zero external imports) and tested computationally in Python.
+\end{abstract}
+
+\section{Problem Statement and Main Construction}
+A group $G$ is \emph{bi-orderable} (orderable) if it carries a strict total order invariant under both left and right multiplication. A subgroup $H \le G$ is \emph{relatively convex} in $G$ if there exists a bi-order of $G$ in which $H$ is convex ($h_1 \le g \le h_2$ with $h_1, h_2 \in H$ implies $g \in H$). Following \texttt{arXiv:0906.2621} (line~556), a group is $R^*$ if no non-empty product of conjugates of a non-identity element equals $1$, and a subgroup $H \le G$ is \emph{$R^*$-isolated} if whenever $x_1 g x_1^{-1} \cdots x_n g x_n^{-1} \in H$ ($n \ge 1$, $x_i \in G$), one has $g \in H$.
+
+\begin{theorem}[Negative resolution of Problem~3.26]
+Let $Q$ be a left-orderable $R^*$-group that is not bi-orderable, with a fixed strict total left-invariant order $\prec$, and let $\pi : F \twoheadrightarrow Q$ be a surjective homomorphism from a bi-orderable group $(F, <_F)$. Set $C := \bigoplus_{q \in Q} \mathbb{Z} e_q$ with the Hahn lexicographic order induced by $\prec$, let $F$ act on $C$ by left shift via $\pi$, $(f \cdot c)(q) = c(\pi(f)^{-1} q)$, and set $G := C \rtimes_\pi F$. Then:
+\begin{enumerate}
+\item $G$ is bi-orderable.
+\item $C_{\mathrm{sub}} := C \times \{1\} \triangleleft G$ is normal and relatively convex in $G$.
+\item $Z := C_G(C_{\mathrm{sub}}) = C \rtimes \ker(\pi)$ is normal, $R^*$-isolated, and root-isolated in $G$.
+\item $Z$ is not relatively convex in $G$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Defining $(c, f) \in P_G \iff 1 <_F f$ or ($f = 1$ and $c \in P_C$) yields a conjugation-invariant positive cone because $P_C$ is invariant under the shift action of $Q$ (since $\prec$ is left-invariant) and $(c, f)(c_p, 1)(c, f)^{-1} = (\pi(f)\cdot c_p, 1)$.
+
+(2) Under this bi-order, $(c_1, 1) \le_G (c_2, f) \le_G (c_3, 1)$ forces $1 \le_F f \le_F 1$, hence $f = 1$, so $C_{\mathrm{sub}}$ is convex.
+
+(3) An element $(c, f)$ commutes with $(e_1, 1)$ if and only if $\pi(f) \cdot e_1 = e_1$, which holds if and only if $\pi(f) = 1$. Thus $Z = \{(c, f) \in G : \pi(f) = 1\} \triangleleft G$ with $G / Z \cong F/\ker(\pi) \cong Q$. If $\prod_{i=1}^n x_i g x_i^{-1} \in Z$ ($n \ge 1$), projecting to $Q$ via $(c', f') \mapsto \pi(f')$ gives $\prod_{i=1}^n \pi(x_{i,F}) \pi(g_F) \pi(x_{i,F})^{-1} = 1$, so $\pi(g_F) = 1$ since $Q$ is $R^*$, whence $g \in Z$.
+
+(4) Suppose $Z$ were convex in some bi-order $(G, P')$. Define $P_Q := \{q \in Q \setminus \{1\} : \exists f \in F,\; \pi(f) = q \text{ and } (0, f) \in P'\}$. If $q_1, q_2 \in P_Q$ via $f_1, f_2$, then $(0, f_1 f_2) \in P'$ and $q_1 q_2 \neq 1$: otherwise $(0, f_1 f_2) \in Z$ while $1 <' (0, f_1) <' (0, f_1 f_2)$ would force $(0, f_1) \in Z$ by convexity of $Z$, contradicting $\pi(f_1) = q_1 \neq 1$. Surjectivity of $\pi$ and conjugation invariance of $P'$ yield totality and conjugation invariance of $P_Q$, making $Q$ bi-orderable, a contradiction.
+\end{proof}
+
+Existence of $(Q, F, \pi)$ is guaranteed by \texttt{arXiv:0906.2621} Comment~2.1 (citing [B295], [R296], [BL]) as well as the explicit $2$-generator one-relator groups $\Gamma_q$ ($q \ge 8$) of Akhmedov--Thorne (\texttt{arXiv:2303.07499}), which are $R^*$, locally indicable (hence left-orderable), and non-bi-orderable (Alexander polynomial $2t^2 - t + 2$ has discriminant $-15 < 0$), with $F = F_2$ bi-orderable via the Magnus expansion.
+
+\end{document}

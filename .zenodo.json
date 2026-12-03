@@ -1,0 +1,26 @@
+{
+  "title": "Negative Resolution of Kokorin Problem 28 / Problem 3.26 on R*-Isolated Centralisers of Relatively Convex Subgroups (arXiv:0906.2621 in Lean 4)",
+  "upload_type": "software",
+  "description": "Self-contained Lean 4 (v4.36.0, zero external imports) formalization and exact verification suite refuting Problem 3.26 (A. I. Kokorin, Linearly Ordered Groups [KK72], Problem 28) from Bludov, Glass, Kopytov, and Medvedev (arXiv:0906.2621, lines 974-975) via a general semidirect-product functor (Q, F, pi) -> (G, C) applied to left-orderable R* non-bi-orderable quotients.",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "ordered groups",
+    "bi-orderable groups",
+    "relatively convex subgroups",
+    "R*-isolated subgroups",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:0906.2621",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    }
+  ]
+}
