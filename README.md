@@ -1,5 +1,6 @@
 # Counterexample to Problem 3.26 / Kokorin Problem 28 (`FORM-21557`)
 
+[![Verify Lean 4](https://github.com/sntntHb/kokorin-problem-326-centralizer-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/kokorin-problem-326-centralizer-lean4/actions/workflows/verify.yml)
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![unsolved-science PR #4256](https://img.shields.io/badge/unsolved--science-PR%20%234256-purple.svg)](https://github.com/Okidoki9903/unsolved-science/pull/4256)
