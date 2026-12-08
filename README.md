@@ -1,6 +1,7 @@
 # Counterexample to Problem 3.26 / Kokorin Problem 28 (`FORM-21557`)
 
 [![Verify Lean 4](https://github.com/sntntHb/kokorin-problem-326-centralizer-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/kokorin-problem-326-centralizer-lean4/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24832136.svg)](https://doi.org/10.5281/zenodo.24832136)
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![unsolved-science PR #4256](https://img.shields.io/badge/unsolved--science-PR%20%234256-purple.svg)](https://github.com/Okidoki9903/unsolved-science/pull/4256)
@@ -12,6 +13,11 @@ This repository resolves in the negative **Problem 3.26** (A. I. Kokorin, *Linea
 Previously, Kokorin and Kopytov (1968, *Kourovka Notebook* 3.18) resolved the weaker version without $R^{\ast}$-isolation in the negative. We refute the strengthened $R^{\ast}$-isolated statement (Answer: **No**).
 
 ---
+
+## Zenodo Archive
+
+- **Version `v1.0.0` DOI:** [`10.5281/zenodo.24832136`](https://doi.org/10.5281/zenodo.24832136) ([Record 24832136](https://zenodo.org/records/24832136))
+- **Concept DOI (all versions):** [`10.5281/zenodo.24832135`](https://doi.org/10.5281/zenodo.24832135)
 
 ## Counterexample Functor `(Q, F, \pi) -> (G, C)`
 
